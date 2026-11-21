@@ -1,0 +1,118 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { Volume2, VolumeX, Mail, Images, MapPin, HeartHandshake } from "lucide-react";
+import { soundEngine } from "@/utils/soundEngine";
+
+export default function FloatingNav() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [activeSection, setActiveSection] = useState("scene-envelope");
+  const [showSoundHint, setShowSoundHint] = useState(true);
+
+  const handleToggleSound = () => {
+    const playing = soundEngine.toggleMusic();
+    setIsPlaying(playing);
+    setShowSoundHint(false);
+  };
+
+  useEffect(() => {
+    const sections = [
+      "scene-envelope",
+      "scene-gallery",
+      "scene-location",
+      "scene-blessings",
+    ];
+
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + window.innerHeight * 0.4;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const navItems = [
+    { id: "scene-envelope", label: "การ์ดเชิญ", icon: Mail },
+    { id: "scene-gallery", label: "แกลเลอรี", icon: Images },
+    { id: "scene-location", label: "กำหนดการ & แผนที่", icon: MapPin },
+    { id: "scene-blessings", label: "อวยพร & ของขวัญ", icon: HeartHandshake },
+  ];
+
+  return (
+    <>
+      {/* Top Right Floating Audio Button */}
+      <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
+        {showSoundHint && !isPlaying && (
+          <button
+            onClick={handleToggleSound}
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ivory-50/90 backdrop-blur-md border border-sage-200/80 text-sage-800 text-xs font-medium shadow-sm hover:bg-ivory-100 transition-all animate-pulse"
+          >
+            <span>เปิดเพลงบรรเลง</span>
+          </button>
+        )}
+        <button
+          onClick={handleToggleSound}
+          aria-label={isPlaying ? "ปิดเสียงเพลง" : "เปิดเสียงเพลง"}
+          className={`relative group flex items-center justify-center w-11 h-11 rounded-full backdrop-blur-md border transition-all duration-300 shadow-glass ${
+            isPlaying
+              ? "bg-sage-600/90 border-champagne-300 text-ivory-50"
+              : "bg-ivory-50/85 border-sage-300/70 text-sage-800 hover:bg-ivory-100"
+          }`}
+        >
+          {isPlaying ? (
+            <div className="flex items-center gap-0.5">
+              <Volume2 className="w-4 h-4 mr-0.5" />
+              <span className="flex items-end gap-[2px] h-3">
+                <span className="w-[2px] bg-champagne-200 animate-[bounce_0.8s_infinite] h-2.5 rounded-full" />
+                <span className="w-[2px] bg-champagne-200 animate-[bounce_1.1s_infinite] h-3.5 rounded-full" />
+                <span className="w-[2px] bg-champagne-200 animate-[bounce_0.9s_infinite] h-2 rounded-full" />
+              </span>
+            </div>
+          ) : (
+            <VolumeX className="w-5 h-5 opacity-75" />
+          )}
+        </button>
+      </div>
+
+      {/* Bottom Floating Quick Navigation Bar */}
+      <nav
+        aria-label="เมนูลัดการ์ดแต่งงาน"
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-md px-2 py-1.5 rounded-full bg-ivory-50/85 backdrop-blur-xl border border-sage-200/80 shadow-glass flex items-center justify-between"
+      >
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeSection === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 py-1.5 px-2 rounded-full text-[11px] sm:text-xs font-medium transition-all duration-300 ${
+                isActive
+                  ? "bg-sage-600 text-ivory-50 shadow-sm scale-[1.02]"
+                  : "text-sage-800/80 hover:text-sage-900 hover:bg-sage-100/60"
+              }`}
+            >
+              <Icon className={`w-3.5 h-3.5 ${isActive ? "text-champagne-200" : "text-sage-600"}`} />
+              <span className="truncate">{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+    </>
+  );
+}
+
