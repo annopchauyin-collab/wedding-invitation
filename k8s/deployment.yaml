@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wedding-invitation
+  namespace: wedding
+  labels:
+    app: wedding-invitation
+spec:
+  replicas: 1
+  # Recreate prevents two pods from locking the same SQLite database during updates
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: wedding-invitation
+  template:
+    metadata:
+      labels:
+        app: wedding-invitation
+    spec:
+      securityContext:
+        fsGroup: 1001
+        runAsUser: 1001
+        runAsGroup: 1001
+      containers:
+        - name: wedding-invitation
+          image: wedding-invitation:v2.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+              name: http
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: PORT
+              value: "3000"
+            - name: DATA_DIR
+              value: "/app/data"
+          envFrom:
+            - secretRef:
+                name: wedding-secrets
+          volumeMounts:
+            - name: wedding-data
+              mountPath: /app/data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 192Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 8
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+      volumes:
+        - name: wedding-data
+          persistentVolumeClaim:
+            claimName: wedding-data-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wedding-invitation-svc
+  namespace: wedding
+  labels:
+    app: wedding-invitation
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 3000
+      protocol: TCP
+      name: http
+  selector:
+    app: wedding-invitation

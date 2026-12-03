@@ -9,6 +9,9 @@
 /out/
 /build
 
+# Local runtime data (SQLite & uploaded media)
+/data/
+
 # Environment files
 .env
 .env*.local
@@ -29,6 +32,6 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 
-# Wedding Configuration (Sensitive data)
+# Legacy local config & K8s local secrets
 src/data/weddingConfig.ts
-
+k8s/secret.yaml

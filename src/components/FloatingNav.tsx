@@ -1,13 +1,26 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Volume2, VolumeX, Mail, Images, MapPin, HeartHandshake } from "lucide-react";
+import {
+  Volume2,
+  VolumeX,
+  Mail,
+  Images,
+  MapPin,
+  HeartHandshake,
+} from "lucide-react";
 import { soundEngine } from "@/utils/soundEngine";
+import { useWeddingConfig } from "./WeddingConfigProvider";
 
 export default function FloatingNav() {
+  const { site } = useWeddingConfig();
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeSection, setActiveSection] = useState("scene-envelope");
   const [showSoundHint, setShowSoundHint] = useState(true);
+
+  useEffect(() => {
+    soundEngine.setAudioUrl(site.media.bgmUrl || "");
+  }, [site.media.bgmUrl]);
 
   const handleToggleSound = () => {
     const playing = soundEngine.toggleMusic();
@@ -46,10 +59,20 @@ export default function FloatingNav() {
   };
 
   const navItems = [
-    { id: "scene-envelope", label: "การ์ดเชิญ", icon: Mail },
-    { id: "scene-gallery", label: "แกลเลอรี", icon: Images },
-    { id: "scene-location", label: "กำหนดการ & แผนที่", icon: MapPin },
-    { id: "scene-blessings", label: "อวยพร & ของขวัญ", icon: HeartHandshake },
+    { id: "scene-envelope", label: "การ์ดเชิญ", shortLabel: "การ์ด", icon: Mail },
+    { id: "scene-gallery", label: "แกลเลอรี", shortLabel: "รูปภาพ", icon: Images },
+    {
+      id: "scene-location",
+      label: "กำหนดการ & แผนที่",
+      shortLabel: "กำหนดการ",
+      icon: MapPin,
+    },
+    {
+      id: "scene-blessings",
+      label: "อวยพร & ของขวัญ",
+      shortLabel: "อวยพร",
+      icon: HeartHandshake,
+    },
   ];
 
   return (
@@ -58,6 +81,7 @@ export default function FloatingNav() {
       <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
         {showSoundHint && !isPlaying && (
           <button
+            type="button"
             onClick={handleToggleSound}
             className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ivory-50/90 backdrop-blur-md border border-sage-200/80 text-sage-800 text-xs font-medium shadow-sm hover:bg-ivory-100 transition-all animate-pulse"
           >
@@ -65,6 +89,7 @@ export default function FloatingNav() {
           </button>
         )}
         <button
+          type="button"
           onClick={handleToggleSound}
           aria-label={isPlaying ? "ปิดเสียงเพลง" : "เปิดเสียงเพลง"}
           className={`relative group flex items-center justify-center w-11 h-11 rounded-full backdrop-blur-md border transition-all duration-300 shadow-glass ${
@@ -88,10 +113,11 @@ export default function FloatingNav() {
         </button>
       </div>
 
-      {/* Bottom Floating Quick Navigation Bar */}
+      {/* Bottom Floating Quick Navigation Bar (Safe-area aware for iOS / LINE WebView) */}
       <nav
         aria-label="เมนูลัดการ์ดแต่งงาน"
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-md px-2 py-1.5 rounded-full bg-ivory-50/85 backdrop-blur-xl border border-sage-200/80 shadow-glass flex items-center justify-between"
+        style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
+        className="fixed left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-md px-1.5 py-1.5 rounded-full bg-ivory-50/90 backdrop-blur-xl border border-sage-200/80 shadow-glass flex items-center justify-between gap-0.5"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -99,15 +125,21 @@ export default function FloatingNav() {
           return (
             <button
               key={item.id}
+              type="button"
               onClick={() => scrollToSection(item.id)}
-              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 py-1.5 px-2 rounded-full text-[11px] sm:text-xs font-medium transition-all duration-300 ${
+              className={`flex-1 min-h-[40px] flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 py-1.5 px-1.5 sm:px-2 rounded-full text-[10px] sm:text-xs font-medium transition-all duration-300 ${
                 isActive
                   ? "bg-sage-600 text-ivory-50 shadow-sm scale-[1.02]"
                   : "text-sage-800/80 hover:text-sage-900 hover:bg-sage-100/60"
               }`}
             >
-              <Icon className={`w-3.5 h-3.5 ${isActive ? "text-champagne-200" : "text-sage-600"}`} />
-              <span className="truncate">{item.label}</span>
+              <Icon
+                className={`w-3.5 h-3.5 shrink-0 ${
+                  isActive ? "text-champagne-200" : "text-sage-600"
+                }`}
+              />
+              <span className="sm:hidden truncate">{item.shortLabel}</span>
+              <span className="hidden sm:inline truncate">{item.label}</span>
             </button>
           );
         })}
@@ -115,4 +147,3 @@ export default function FloatingNav() {
     </>
   );
 }
-

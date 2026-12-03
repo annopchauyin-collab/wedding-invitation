@@ -1,0 +1,39 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: wedding-db-backup
+  namespace: wedding
+spec:
+  # Runs daily at 03:00 Asia/Bangkok (20:00 UTC)
+  schedule: "0 20 * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext:
+            fsGroup: 1001
+            runAsUser: 1001
+            runAsGroup: 1001
+          containers:
+            - name: sqlite-backup
+              image: wedding-invitation:v2.0.0
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  mkdir -p /app/data/backups
+                  STAMP=$(date +%Y%m%d-%H%M%S)
+                  sqlite3 /app/data/wedding.db ".backup '/app/data/backups/wedding-${STAMP}.db'"
+                  find /app/data/backups -name "wedding-*.db" -mtime +14 -delete
+                  echo "Backup completed: wedding-${STAMP}.db"
+              volumeMounts:
+                - name: wedding-data
+                  mountPath: /app/data
+          volumes:
+            - name: wedding-data
+              persistentVolumeClaim:
+                claimName: wedding-data-pvc

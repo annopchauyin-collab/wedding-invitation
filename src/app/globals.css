@@ -2,11 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-ivory-50: 253 252 247;
+  --color-ivory-100: 249 246 238;
+  --color-ivory-200: 241 236 225;
+  --color-ivory-300: 229 222 201;
+
+  --color-sage-50: 244 247 244;
+  --color-sage-100: 227 235 227;
+  --color-sage-200: 197 214 198;
+  --color-sage-300: 158 184 160;
+  --color-sage-400: 120 151 122;
+  --color-sage-500: 92 122 94;
+  --color-sage-600: 71 96 73;
+  --color-sage-700: 57 77 59;
+  --color-sage-800: 46 62 48;
+  --color-sage-900: 38 51 40;
+
+  --color-earth-100: 239 236 230;
+  --color-earth-200: 223 215 200;
+  --color-earth-300: 200 185 166;
+  --color-earth-400: 172 150 126;
+  --color-earth-500: 140 115 91;
+  --color-earth-600: 110 88 68;
+  --color-earth-700: 84 67 52;
+  --color-earth-800: 61 49 38;
+
+  --color-champagne-200: 243 229 171;
+  --color-champagne-300: 230 199 134;
+  --color-champagne-400: 212 175 55;
+  --color-champagne-500: 184 147 40;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F9F6EE;
-    color: #263328;
+    background-color: rgb(var(--color-ivory-100));
+    color: rgb(var(--color-sage-900));
     overflow-x: hidden;
   }
 
@@ -14,11 +46,13 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
 @keyframes floatSlow {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
   50% {
@@ -45,18 +79,21 @@
   animation: fadeIn 0.35s ease-out forwards;
 }
 
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F9F6EE;
+  background: rgb(var(--color-ivory-100));
 }
 ::-webkit-scrollbar-thumb {
-  background: #9EB8A0;
+  background: rgb(var(--color-sage-300));
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #5C7A5E;
+  background: rgb(var(--color-sage-500));
 }
-
