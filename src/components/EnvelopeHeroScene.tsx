@@ -35,6 +35,8 @@ export default function EnvelopeHeroScene() {
   const scrollPromptRef = useRef<HTMLDivElement | null>(null);
   const ambientRibbonRef = useRef<HTMLDivElement | null>(null);
   const stageBadgeRef = useRef<HTMLDivElement | null>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+  const autoScrollTweenRef = useRef<gsap.core.Tween | null>(null);
 
   const [currentStageLabel, setCurrentStageLabel] = useState(
     "SCENE 01 — THE INVITATION"
@@ -221,17 +223,70 @@ export default function EnvelopeHeroScene() {
         { opacity: 0, scale: 1.25, duration: 0.14 },
         0.88
       );
+
+      scrollTriggerRef.current = tl.scrollTrigger ?? null;
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      autoScrollTweenRef.current?.kill();
+      document.documentElement.style.scrollBehavior = "";
+      ctx.revert();
+    };
   }, []);
 
-  // 1-tap helper for older guests: smoothly scrolls directly to the opened & flipped card details
+  // 1-tap cinematic auto-scroll: glides smoothly through flap open -> card pull -> 180° flip
   const handleOpenEnvelopeClick = () => {
-    const top = sectionRef.current?.offsetTop ?? 0;
-    window.scrollTo({
-      top: top + window.innerHeight * 2.55,
-      behavior: "smooth",
+    if (typeof window === "undefined") return;
+
+    autoScrollTweenRef.current?.kill();
+
+    const st = scrollTriggerRef.current;
+    const totalScroll = st ? st.end - st.start : window.innerHeight * 3.3;
+    const targetY = st
+      ? st.start + totalScroll * 0.8
+      : (sectionRef.current?.offsetTop ?? 0) + window.innerHeight * 2.55;
+
+    const startY = window.scrollY;
+    const distance = Math.abs(targetY - startY);
+    if (distance < 10) return;
+
+    // Proportional duration (~3.6s from top) so guests clearly enjoy every stage of the animation
+    const duration = Math.max(1.2, Math.min(3.6, (distance / Math.max(1, totalScroll * 0.8)) * 3.6));
+
+    const htmlEl = document.documentElement;
+    const prevScrollBehavior = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = "auto";
+
+    const scrollProxy = { y: startY };
+
+    const cleanup = () => {
+      htmlEl.style.scrollBehavior = prevScrollBehavior;
+      window.removeEventListener("wheel", cancelOnUserInput);
+      window.removeEventListener("touchstart", cancelOnUserInput);
+      window.removeEventListener("keydown", cancelOnUserInput);
+    };
+
+    const cancelOnUserInput = () => {
+      autoScrollTweenRef.current?.kill();
+      autoScrollTweenRef.current = null;
+      cleanup();
+    };
+
+    window.addEventListener("wheel", cancelOnUserInput, { passive: true });
+    window.addEventListener("touchstart", cancelOnUserInput, { passive: true });
+    window.addEventListener("keydown", cancelOnUserInput);
+
+    autoScrollTweenRef.current = gsap.to(scrollProxy, {
+      y: targetY,
+      duration,
+      ease: "power1.inOut",
+      onUpdate: () => {
+        window.scrollTo(0, scrollProxy.y);
+      },
+      onComplete: () => {
+        autoScrollTweenRef.current = null;
+        cleanup();
+      },
     });
   };
 

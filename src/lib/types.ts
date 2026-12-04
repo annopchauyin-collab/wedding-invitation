@@ -2,7 +2,20 @@ export interface ScheduleItem {
   time: string;
   title: string;
   subtitle: string;
-  icon: "rings" | "water" | "toast" | "camera" | "music";
+  icon:
+    | "rings"
+    | "water"
+    | "toast"
+    | "camera"
+    | "music"
+    | "procession"
+    | "tea"
+    | "dining"
+    | "checkin"
+    | "cake"
+    | "bouquet"
+    | "singer"
+    | "party";
 }
 
 export interface GalleryPhoto {

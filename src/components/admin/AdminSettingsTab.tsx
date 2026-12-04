@@ -644,6 +644,14 @@ export default function AdminSettingsTab({ site, onChangeSite }: Props) {
                 <option value="camera">ถ่ายภาพ</option>
                 <option value="toast">ฉลอง</option>
                 <option value="music">ดนตรี</option>
+                <option value="procession">แห่ขันหมาก</option>
+                <option value="tea">ยกน้ำชา</option>
+                <option value="dining">รับประทานอาหาร</option>
+                <option value="checkin">ลงทะเบียน</option>
+                <option value="cake">ตัดเค้ก</option>
+                <option value="bouquet">โยนดอกไม้</option>
+                <option value="singer">นักร้อง / พิธีกร</option>
+                <option value="party">อาฟเตอร์ปาร์ตี้</option>
               </select>
               <input
                 type="text"

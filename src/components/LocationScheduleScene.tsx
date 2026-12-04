@@ -18,6 +18,14 @@ import {
   Users,
   Sun,
   Loader2,
+  Flower2,
+  Coffee,
+  UtensilsCrossed,
+  ClipboardCheck,
+  Cake,
+  Heart,
+  Mic2,
+  PartyPopper,
 } from "lucide-react";
 import type { ScheduleItem } from "@/lib/types";
 import { useWeddingConfig } from "./WeddingConfigProvider";
@@ -64,6 +72,22 @@ export default function LocationScheduleScene() {
       case "toast":
       default:
         return <Wine className="w-4 h-4 text-champagne-500" />;
+      case "procession":
+        return <Flower2 className="w-4 h-4 text-sage-600" />;
+      case "tea":
+        return <Coffee className="w-4 h-4 text-earth-600" />;
+      case "dining":
+        return <UtensilsCrossed className="w-4 h-4 text-earth-600" />;
+      case "checkin":
+        return <ClipboardCheck className="w-4 h-4 text-sage-600" />;
+      case "cake":
+        return <Cake className="w-4 h-4 text-champagne-500" />;
+      case "bouquet":
+        return <Heart className="w-4 h-4 text-champagne-500" />;
+      case "singer":
+        return <Mic2 className="w-4 h-4 text-sage-600" />;
+      case "party":
+        return <PartyPopper className="w-4 h-4 text-champagne-500" />;
     }
   };
 
