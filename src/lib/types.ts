@@ -20,6 +20,8 @@ export interface DressCodeSwatch {
 }
 
 export interface WeddingSiteConfig {
+  siteEnabled: boolean;
+  maintenanceMessage: string;
   couple: {
     bride: {
       firstName: string;

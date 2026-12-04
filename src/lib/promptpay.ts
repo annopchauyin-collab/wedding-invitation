@@ -16,7 +16,7 @@ export function buildPromptPayPayload(promptPayId: string, amount?: number): str
   if (digits.length < 10) {
     return "";
   }
-  return generatePayload(digits, amount && amount > 0 ? { amount } : undefined);
+  return generatePayload(digits, amount && amount > 0 ? { amount } : {});
 }
 
 /**

@@ -12,6 +12,7 @@ import {
   MapPin,
   QrCode,
   Heart,
+  Globe,
 } from "lucide-react";
 import type {
   GalleryPhoto,
@@ -78,6 +79,72 @@ export default function AdminSettingsTab({ site, onChangeSite }: Props) {
           {uploadErr}
         </div>
       )}
+
+      {/* 0. Site Mode (Public / Maintenance) */}
+      <div className="bg-white rounded-2xl border border-sage-200 p-6 space-y-4 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Globe className="w-5 h-5 text-sage-700" />
+            <div>
+              <h3 className="font-semibold text-sage-900">
+                โหมดการใช้งานเว็บไซต์ (Site Status)
+              </h3>
+              <p className="text-xs text-earth-600">
+                ควบคุมการเข้าชมหน้าเว็บการ์ดเชิญสำหรับผู้มาเยือนทั่วไป
+              </p>
+            </div>
+          </div>
+
+          <label className="inline-flex items-center gap-3 cursor-pointer select-none px-4 py-2 rounded-xl border border-sage-200 bg-ivory-50">
+            <input
+              type="checkbox"
+              checked={site.siteEnabled}
+              onChange={(e) =>
+                onChangeSite({
+                  ...site,
+                  siteEnabled: e.target.checked,
+                })
+              }
+              className="w-4 h-4 accent-sage-700 rounded cursor-pointer"
+            />
+            <span className="text-sm font-medium text-sage-900">
+              {site.siteEnabled ? "เปิดใช้งานเว็บไซต์ (Public)" : "ปิดปรับปรุงชั่วคราว"}
+            </span>
+          </label>
+        </div>
+
+        <div
+          className={`px-4 py-2.5 rounded-xl text-xs border ${
+            site.siteEnabled
+              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+              : "bg-amber-50 border-amber-200 text-amber-800"
+          }`}
+        >
+          {site.siteEnabled
+            ? "สถานะปัจจุบัน: เปิดใช้งานปกติ — แขกและผู้มาเยือนสามารถเข้าชมการ์ดเชิญได้"
+            : "สถานะปัจจุบัน: ปิดปรับปรุง — ผู้มาเยือนทั่วไปจะเห็นหน้าแจ้งปิดปรับปรุง (ผู้ดูแลระบบที่ Login แล้วยังสามารถเปิดดูหน้าเว็บจริงเพื่อตรวจสอบระหว่างแก้ไขได้)"}
+        </div>
+
+        {!site.siteEnabled && (
+          <div>
+            <label className="block text-xs font-medium text-sage-800 mb-1">
+              ข้อความแจ้งผู้มาเยือนเมื่อปิดเว็บไซต์
+            </label>
+            <textarea
+              rows={2}
+              value={site.maintenanceMessage}
+              onChange={(e) =>
+                onChangeSite({
+                  ...site,
+                  maintenanceMessage: e.target.value,
+                })
+              }
+              placeholder="ขณะนี้เว็บไซต์กำลังอยู่ในระหว่างการปรับปรุง..."
+              className="w-full px-3 py-2 rounded-lg border border-sage-200 text-sm"
+            />
+          </div>
+        )}
+      </div>
 
       {/* 1. Couple Info */}
       <div className="bg-white rounded-2xl border border-sage-200 p-6 space-y-4 shadow-sm">
@@ -718,7 +785,7 @@ export default function AdminSettingsTab({ site, onChangeSite }: Props) {
           </h3>
         </div>
         <p className="text-xs text-earth-600">
-          รูปที่อัปโหลดจะถูกย่อขนาดและแปลงเป็น WebP อัตโนมัติและเก็บลง PVC (`/app/data/uploads`) เพื่อให้โหลดไวบนมือถือ
+          รูปที่อัปโหลดจะถูกย่อขนาดและแปลงเป็น WebP อัตโนมัติและเก็บลง PVC (`/app/data/uploads`) เมื่อกดบันทึกการตั้งค่า ระบบจะลบไฟล์เก่าที่ไม่ได้ใช้งานแล้วออกจากเซิร์ฟเวอร์โดยอัตโนมัติ
         </p>
 
         {/* Hero Feature Image */}

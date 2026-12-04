@@ -24,7 +24,7 @@ spec:
         runAsGroup: 1001
       containers:
         - name: wedding-invitation
-          image: wedding-invitation:v2.0.0
+          image: wedding-invitation:v2.0.2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000

@@ -145,6 +145,12 @@ function deepMergeSiteConfig(
   partial: Partial<WeddingSiteConfig>
 ): WeddingSiteConfig {
   return {
+    siteEnabled:
+      typeof partial.siteEnabled === "boolean"
+        ? partial.siteEnabled
+        : DEFAULT_WEDDING_CONFIG.siteEnabled,
+    maintenanceMessage:
+      partial.maintenanceMessage ?? DEFAULT_WEDDING_CONFIG.maintenanceMessage,
     couple: {
       bride: {
         ...DEFAULT_WEDDING_CONFIG.couple.bride,
@@ -228,6 +234,45 @@ export function getWeddingSettings(): FullWeddingSettings {
   return { site, theme };
 }
 
+function extractUploadFilenames(site: WeddingSiteConfig): Set<string> {
+  const filenames = new Set<string>();
+  const urls = [
+    site.gallery?.heroFeature?.url,
+    ...(site.gallery?.cards ?? []).map((c) => c.url),
+    site.media?.ogImageUrl,
+    site.media?.bgmUrl,
+  ];
+  for (const url of urls) {
+    if (typeof url !== "string") continue;
+    const match = url.match(/\/api\/uploads\/([^/?#]+)/);
+    if (match?.[1]) {
+      filenames.add(path.basename(match[1]));
+    }
+  }
+  return filenames;
+}
+
+function cleanupUnusedUploads(activeFilenames: Set<string>): void {
+  try {
+    const uploadsDir = getUploadsDir();
+    const files = fs.readdirSync(uploadsDir);
+    for (const file of files) {
+      if (!activeFilenames.has(file)) {
+        const target = path.join(uploadsDir, file);
+        try {
+          if (fs.statSync(target).isFile()) {
+            fs.unlinkSync(target);
+          }
+        } catch {
+          // Ignore individual file deletion errors
+        }
+      }
+    }
+  } catch {
+    // Ignore directory read errors
+  }
+}
+
 export function saveWeddingSettings(
   input: Partial<FullWeddingSettings>
 ): FullWeddingSettings {
@@ -249,6 +294,9 @@ export function saveWeddingSettings(
       })
       .run();
     current.site = mergedSite;
+
+    // Remove old/discarded uploaded files that are no longer referenced in saved settings
+    cleanupUnusedUploads(extractUploadFilenames(mergedSite));
   }
 
   if (input.theme) {

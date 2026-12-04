@@ -1,6 +1,9 @@
 import type { WeddingSiteConfig } from "./types";
 
 export const DEFAULT_WEDDING_CONFIG: WeddingSiteConfig = {
+  siteEnabled: true,
+  maintenanceMessage:
+    "ขณะนี้เว็บไซต์การ์ดเชิญกำลังอยู่ในระหว่างการปรับปรุงและเตรียมความพร้อม กรุณากลับมาใหม่อีกครั้งในภายหลัง",
   couple: {
     bride: {
       firstName: "Jane",
