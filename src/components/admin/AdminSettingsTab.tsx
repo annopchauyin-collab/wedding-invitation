@@ -639,19 +639,19 @@ export default function AdminSettingsTab({ site, onChangeSite }: Props) {
                 }
                 className="col-span-4 sm:col-span-2 px-2 py-1.5 rounded-lg bg-white border border-sage-200 text-xs"
               >
-                <option value="rings">แหวน</option>
-                <option value="water">รดน้ำ</option>
-                <option value="camera">ถ่ายภาพ</option>
-                <option value="toast">ฉลอง</option>
-                <option value="music">ดนตรี</option>
-                <option value="procession">แห่ขันหมาก</option>
-                <option value="tea">ยกน้ำชา</option>
-                <option value="dining">รับประทานอาหาร</option>
-                <option value="checkin">ลงทะเบียน</option>
-                <option value="cake">ตัดเค้ก</option>
-                <option value="bouquet">โยนดอกไม้</option>
-                <option value="singer">นักร้อง / พิธีกร</option>
-                <option value="party">อาฟเตอร์ปาร์ตี้</option>
+                <option value="procession">แห่ขันหมาก / กั้นประตู</option>
+                <option value="rings">พิธีสู่ขอ / สวมแหวน</option>
+                <option value="water">รดน้ำสังข์</option>
+                <option value="tea">พิธียกน้ำชา / รับไหว้</option>
+                <option value="dining">อาหารกลางวัน / เย็น</option>
+                <option value="camera">ถ่ายภาพหมู่ / Backdrop</option>
+                <option value="checkin">ลงทะเบียนแขก</option>
+                <option value="toast">เปิดตัว / ฉลอง</option>
+                <option value="cake">ตัดเค้กมงคล</option>
+                <option value="bouquet">โยนช่อดอกไม้</option>
+                <option value="singer">นักร้อง / ดนตรีสด</option>
+                <option value="music">ดนตรีบรรเลง</option>
+                <option value="party">After Party</option>
               </select>
               <input
                 type="text"

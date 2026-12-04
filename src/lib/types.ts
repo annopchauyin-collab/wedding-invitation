@@ -109,6 +109,8 @@ export interface ThemePaletteConfig {
   backgroundHex: string;  // Maps to `ivory` scale (page & card backgrounds)
   secondaryHex: string;   // Maps to `earth` scale (subtitles, warm neutrals)
   accentHex: string;      // Maps to `champagne` scale (gold foil, borders, highlights)
+  sansFont?: string;      // Body font key (e.g. "bai-jamjuree", "prompt", ...)
+  serifFont?: string;     // Heading/display font key (e.g. "cormorant-noto", "bai-jamjuree", ...)
 }
 
 export interface FullWeddingSettings {

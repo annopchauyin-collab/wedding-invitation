@@ -1,9 +1,11 @@
 "use client";
 
 import React from "react";
-import { Palette, Plus, Trash2, Check, Sparkles } from "lucide-react";
+import { Palette, Plus, Trash2, Check, Sparkles, Type } from "lucide-react";
 import {
   THEME_PRESETS,
+  SANS_FONT_OPTIONS,
+  SERIF_FONT_OPTIONS,
   buildThemeCssVariables,
 } from "@/lib/theme";
 import type {
@@ -93,6 +95,7 @@ export default function AdminThemeTab({
                 type="button"
                 onClick={() =>
                   applyLivePreview({
+                    ...theme,
                     presetId: preset.presetId,
                     primaryHex: preset.primaryHex,
                     backgroundHex: preset.backgroundHex,
@@ -136,6 +139,73 @@ export default function AdminThemeTab({
               </button>
             );
           })}
+        </div>
+      </div>
+
+      {/* Typography / Font Selection */}
+      <div className="bg-white rounded-2xl border border-sage-200 p-6 space-y-5 shadow-sm">
+        <div className="flex items-center gap-2">
+          <Type className="w-5 h-5 text-sage-700" />
+          <div>
+            <h3 className="font-semibold text-sage-900">
+              รูปแบบตัวอักษร (Typography)
+            </h3>
+            <p className="text-xs text-earth-600">
+              เลือกฟอนต์สำหรับเนื้อหาและหัวข้อ ดูตัวอย่างได้ทันทีก่อนกดบันทึก
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-4 rounded-xl bg-ivory-50 border border-sage-200 space-y-2.5">
+            <label className="block text-xs font-semibold text-sage-800">
+              ฟอนต์เนื้อหาหลัก (Body / Sans)
+            </label>
+            <select
+              value={theme.sansFont || "bai-jamjuree"}
+              onChange={(e) =>
+                applyLivePreview({
+                  ...theme,
+                  sansFont: e.target.value,
+                })
+              }
+              className="w-full px-3 py-2 rounded-lg bg-white border border-sage-200 text-sm text-sage-900"
+            >
+              {SANS_FONT_OPTIONS.map((font) => (
+                <option key={font.id} value={font.id}>
+                  {font.label} — {font.description}
+                </option>
+              ))}
+            </select>
+            <p className="text-xs text-earth-700 pt-1">
+              ตัวอย่างเนื้อหา: ขอเรียนเชิญร่วมเป็นเกียรติในงานฉลองมงคลสมรส 12:00 น.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-xl bg-ivory-50 border border-sage-200 space-y-2.5">
+            <label className="block text-xs font-semibold text-sage-800">
+              ฟอนต์หัวข้อ / ชื่อบ่าวสาว (Heading / Serif)
+            </label>
+            <select
+              value={theme.serifFont || "cormorant-noto"}
+              onChange={(e) =>
+                applyLivePreview({
+                  ...theme,
+                  serifFont: e.target.value,
+                })
+              }
+              className="w-full px-3 py-2 rounded-lg bg-white border border-sage-200 text-sm text-sage-900"
+            >
+              {SERIF_FONT_OPTIONS.map((font) => (
+                <option key={font.id} value={font.id}>
+                  {font.label} — {font.description}
+                </option>
+              ))}
+            </select>
+            <p className="font-serif text-base text-sage-900 pt-1">
+              ตัวอย่างหัวข้อ: Wedding Invitation — พิธีมงคลสมรส
+            </p>
+          </div>
         </div>
       </div>
 

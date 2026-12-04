@@ -234,9 +234,13 @@ export default function EnvelopeHeroScene() {
     };
   }, []);
 
-  // 1-tap cinematic auto-scroll: glides smoothly through flap open -> card pull -> 180° flip
+  // 1-tap cinematic auto-scroll: starts music (valid user gesture) & glides through flap open -> 180° flip
   const handleOpenEnvelopeClick = () => {
     if (typeof window === "undefined") return;
+
+    if (!soundEngine.getIsPlaying()) {
+      soundEngine.startMusic();
+    }
 
     autoScrollTweenRef.current?.kill();
 

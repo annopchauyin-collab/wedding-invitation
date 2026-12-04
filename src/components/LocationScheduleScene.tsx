@@ -26,6 +26,7 @@ import {
   Heart,
   Mic2,
   PartyPopper,
+  Gem,
 } from "lucide-react";
 import type { ScheduleItem } from "@/lib/types";
 import { useWeddingConfig } from "./WeddingConfigProvider";
@@ -62,11 +63,11 @@ export default function LocationScheduleScene() {
   const renderIcon = (icon: ScheduleItem["icon"]) => {
     switch (icon) {
       case "rings":
-        return <Sparkles className="w-4 h-4 text-champagne-500" />;
+        return <Gem className="w-4 h-4 text-champagne-500" />;
       case "water":
         return <Droplets className="w-4 h-4 text-sage-600" />;
       case "camera":
-        return <Camera className="w-4 h-4 text-earth-600" />;
+        return <Camera className="w-4 h-4 text-sage-700" />;
       case "music":
         return <Music className="w-4 h-4 text-sage-600" />;
       case "toast":

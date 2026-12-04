@@ -1,5 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Noto_Serif_Thai, Prompt } from "next/font/google";
+import {
+  Bai_Jamjuree,
+  Cormorant_Garamond,
+  IBM_Plex_Sans_Thai,
+  Kanit,
+  Noto_Sans_Thai,
+  Noto_Serif_Thai,
+  Playfair_Display,
+  Prompt,
+  Sarabun,
+} from "next/font/google";
 import "./globals.css";
 import { getWeddingSettings } from "@/lib/db";
 import { buildThemeStyleString } from "@/lib/theme";
@@ -13,16 +23,59 @@ const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
 });
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  preload: false,
+});
+
 const notoSerifThai = Noto_Serif_Thai({
   subsets: ["thai"],
   weight: ["400", "600", "700"],
   variable: "--font-noto-serif-thai",
 });
 
+const baiJamjuree = Bai_Jamjuree({
+  subsets: ["thai", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-bai-jamjuree",
+});
+
 const prompt = Prompt({
   subsets: ["thai", "latin"],
   weight: ["300", "400", "500", "600"],
   variable: "--font-prompt",
+  preload: false,
+});
+
+const notoSansThai = Noto_Sans_Thai({
+  subsets: ["thai", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-noto-sans-thai",
+  preload: false,
+});
+
+const ibmPlexSansThai = IBM_Plex_Sans_Thai({
+  subsets: ["thai", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-ibm-plex-sans-thai",
+  preload: false,
+});
+
+const kanit = Kanit({
+  subsets: ["thai", "latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-kanit",
+  preload: false,
+});
+
+const sarabun = Sarabun({
+  subsets: ["thai", "latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-sarabun",
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -80,7 +133,7 @@ export default function RootLayout({
   return (
     <html
       lang="th"
-      className={`${cormorant.variable} ${notoSerifThai.variable} ${prompt.variable}`}
+      className={`${cormorant.variable} ${playfair.variable} ${notoSerifThai.variable} ${baiJamjuree.variable} ${prompt.variable} ${notoSansThai.variable} ${ibmPlexSansThai.variable} ${kanit.variable} ${sarabun.variable}`}
     >
       <head>
         <style id="wedding-dynamic-theme" dangerouslySetInnerHTML={{ __html: themeCss }} />

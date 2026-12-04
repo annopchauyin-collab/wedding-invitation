@@ -53,12 +53,87 @@ export const THEME_PRESETS: ThemePreset[] = [
   },
 ];
 
+export interface FontOption {
+  id: string;
+  label: string;
+  description: string;
+  cssValue: string;
+}
+
+export const SANS_FONT_OPTIONS: FontOption[] = [
+  {
+    id: "bai-jamjuree",
+    label: "Bai Jamjuree",
+    description: "ทันสมัย อ่านง่าย เป็นระเบียบ (แนะนำ)",
+    cssValue: "var(--font-bai-jamjuree)",
+  },
+  {
+    id: "prompt",
+    label: "Prompt",
+    description: "โค้งมน ร่วมสมัย สบายตา",
+    cssValue: "var(--font-prompt)",
+  },
+  {
+    id: "noto-sans-thai",
+    label: "Noto Sans Thai",
+    description: "เรียบง่าย มาตรฐาน Google",
+    cssValue: "var(--font-noto-sans-thai)",
+  },
+  {
+    id: "ibm-plex-sans-thai",
+    label: "IBM Plex Sans Thai",
+    description: "โมเดิร์น คมชัด มีเอกลักษณ์",
+    cssValue: "var(--font-ibm-plex-sans-thai)",
+  },
+  {
+    id: "kanit",
+    label: "Kanit",
+    description: "โปร่ง ทันสมัย ดูเป็นกันเอง",
+    cssValue: "var(--font-kanit)",
+  },
+  {
+    id: "sarabun",
+    label: "Sarabun",
+    description: "เรียบหรู เป็นทางการ",
+    cssValue: "var(--font-sarabun)",
+  },
+];
+
+export const SERIF_FONT_OPTIONS: FontOption[] = [
+  {
+    id: "cormorant-noto",
+    label: "Cormorant Garamond + Noto Serif Thai",
+    description: "คลาสสิก หรูหรา มีเชิง (เหมาะกับงานแต่ง)",
+    cssValue: "var(--font-cormorant), var(--font-noto-serif-thai)",
+  },
+  {
+    id: "playfair-noto",
+    label: "Playfair Display + Noto Serif Thai",
+    description: "วินเทจ โรแมนติก โดดเด่น",
+    cssValue: "var(--font-playfair), var(--font-noto-serif-thai)",
+  },
+  {
+    id: "bai-jamjuree",
+    label: "Bai Jamjuree",
+    description: "โมเดิร์น มินิมอล (ใช้ฟอนต์เดียวทั้งเว็บ)",
+    cssValue: "var(--font-bai-jamjuree)",
+  },
+  {
+    id: "noto-serif-thai",
+    label: "Noto Serif Thai",
+    description: "หัวข้อมีเชิง อ่านชัดทั้งไทย-อังกฤษ",
+    cssValue: "var(--font-noto-serif-thai)",
+  },
+];
+
 export const DEFAULT_THEME_PALETTE: ThemePaletteConfig = {
   presetId: THEME_PRESETS[0].presetId,
   primaryHex: THEME_PRESETS[0].primaryHex,
   backgroundHex: THEME_PRESETS[0].backgroundHex,
   secondaryHex: THEME_PRESETS[0].secondaryHex,
   accentHex: THEME_PRESETS[0].accentHex,
+  sansFont: "bai-jamjuree",
+  serifFont: "cormorant-noto",
 };
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -116,7 +191,18 @@ export function buildThemeCssVariables(
   const secondary = hexToRgb(theme.secondaryHex);
   const accent = hexToRgb(theme.accentHex);
 
+  const sansOption =
+    SANS_FONT_OPTIONS.find((f) => f.id === theme.sansFont) ??
+    SANS_FONT_OPTIONS[0];
+  const serifOption =
+    SERIF_FONT_OPTIONS.find((f) => f.id === theme.serifFont) ??
+    SERIF_FONT_OPTIONS[0];
+
   return {
+    // Active fonts
+    "--font-sans-active": sansOption.cssValue,
+    "--font-serif-active": serifOption.cssValue,
+
     // Ivory / background scale
     "--color-ivory-50": toTriplet(mixRgb(bg, white, 0.55)),
     "--color-ivory-100": toTriplet(bg),

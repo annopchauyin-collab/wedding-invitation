@@ -9,6 +9,19 @@ class SoundEngine {
   private loopTimer: number | null = null;
   private masterGain: GainNode | null = null;
   private lastStageTriggered: number = 0;
+  private listeners: Set<(playing: boolean) => void> = new Set();
+
+  public subscribe(listener: (playing: boolean) => void): () => void {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+
+  private notifyListeners() {
+    const playing = this.getIsPlaying();
+    this.listeners.forEach((cb) => cb(playing));
+  }
 
   public setAudioUrl(url: string) {
     const clean = (url || "").trim();
@@ -64,6 +77,7 @@ class SoundEngine {
 
     this.isPlayingBgm = true;
     this.isMuted = false;
+    this.notifyListeners();
 
     // If couple uploaded a custom MP3/OGG BGM, play it smoothly
     if (this.customAudioUrl) {
@@ -142,6 +156,7 @@ class SoundEngine {
       clearInterval(this.loopTimer);
       this.loopTimer = null;
     }
+    this.notifyListeners();
   }
 
   public playStageSfx(stage: 1 | 2 | 3) {

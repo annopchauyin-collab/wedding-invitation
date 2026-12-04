@@ -19,7 +19,7 @@ spec:
             runAsGroup: 1001
           containers:
             - name: sqlite-backup
-              image: wedding-invitation:v2.0.6
+              image: wedding-invitation:v2.0.10
               imagePullPolicy: IfNotPresent
               command:
                 - /bin/sh

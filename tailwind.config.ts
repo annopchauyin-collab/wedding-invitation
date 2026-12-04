@@ -45,8 +45,13 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-cormorant)", "var(--font-noto-serif-thai)", "serif"],
-        sans: ["var(--font-prompt)", "sans-serif"],
+        serif: [
+          "var(--font-serif-active)",
+          "var(--font-cormorant)",
+          "var(--font-noto-serif-thai)",
+          "serif",
+        ],
+        sans: ["var(--font-sans-active)", "var(--font-bai-jamjuree)", "sans-serif"],
       },
       boxShadow: {
         envelope:

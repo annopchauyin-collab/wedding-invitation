@@ -22,6 +22,14 @@ export default function FloatingNav() {
     soundEngine.setAudioUrl(site.media.bgmUrl || "");
   }, [site.media.bgmUrl]);
 
+  useEffect(() => {
+    setIsPlaying(soundEngine.getIsPlaying());
+    return soundEngine.subscribe((playing) => {
+      setIsPlaying(playing);
+      if (playing) setShowSoundHint(false);
+    });
+  }, []);
+
   const handleToggleSound = () => {
     const playing = soundEngine.toggleMusic();
     setIsPlaying(playing);
